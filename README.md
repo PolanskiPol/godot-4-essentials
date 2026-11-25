@@ -140,3 +140,57 @@ var json : String = GRON.serialize(resource)
 var copy : Resource = GRON.deserialize(json)
 ```
 Only properties stored by Godot (@export properties) are serialized. Sub-resources saved in their own file under 'res://' are stored as a reference to their path, pass embed_external as true to embed them instead.
+
+## HTTP
+#### Awaitable HTTP requests, like JavaScript's await fetch(...)
+HTTP is a static class to make HTTP requests without adding any node: every request creates its own HTTPRequest and frees it once answered, so any number of requests can be made at the same time (even while the game is paused).
+```gdscript
+var response : HTTPResponse = await HTTP.fetch("https://example.com/api/items")
+if(response.ok):
+	var items : Array = response.json()
+
+# Or straight to the JSON (null if the request fails)
+var item : Dictionary = await HTTP.fetch_json("https://example.com/api/items/5")
+```
+
+##### Options
+fetch(url, options) takes the same options as JavaScript's fetch():
+- method: "GET", "POST"... or HTTPClient.Method. GET by default, POST if a body is sent
+- headers: {"Name": "value"} or ["Name: value"]
+- body: String or PackedByteArray sent as is. A Dictionary or Array is sent as JSON
+- json: any value, sent as JSON with its Content-Type
+- form: Dictionary sent URL-encoded like an HTML form, with its Content-Type
+- timeout: seconds to wait before giving up, 0 (default) waits forever
+- credentials: web only, "omit", "same-origin" (default) or "include"
+```gdscript
+var response : HTTPResponse = await HTTP.fetch("https://example.com/api/login", {
+	"method": "POST",
+	"json": {"user": user, "password": password},
+	"timeout": 10.0,
+})
+```
+
+##### [RefCounted] HTTPResponse
+A response is always returned, even when the request could not be done:
+- ok: the server answered with a 2XX status
+- status, status_text, url, headers (names in lowercase) and body (PackedByteArray)
+- error: why the request could not be done (no connection, timeout...), empty if the server answered
+- text(), json(), image() and texture() to read the body. json() returns null if the body is not JSON, and every number is a float
+- get_error_message(): a readable message of why it failed: the error, the "message" or "error" field of a JSON answer, or the HTTP status
+
+##### [RefCounted] HTTPApi
+A client of an API, so every request goes to the same base URL with the same options (like headers):
+```gdscript
+var api : HTTPApi = HTTPApi.new("https://example.com/api/", {"headers": {"Authorization": "Bearer " + token}})
+var response : HTTPResponse = await api.fetch("login.php", {"form": {"user": user, "pass": password}})
+```
+
+##### Other utils
+- fetch_texture(url): downloads an image (PNG, JPG, WebP, BMP or SVG) as a texture, null if it can't
+- download(url, file_name): saves what url answers as a file. Returns "" once downloaded, or why it couldn't be. In the browser the file is downloaded, otherwise it's saved in HTTP.downloads_directory and opened
+- open_post(url, fields): opens url in a new tab sending fields by POST, like a form (web only, elsewhere url is opened without them)
+- form_body(fields): encodes a Dictionary as the body of an HTML form, so "+", "&" or "%" don't change on their way to the server
+
+##### Web exports
+In web exports, requests are made directly with the browser's fetch() through JavaScriptBridge instead of HTTPRequest, so the credentials (cookies) sent can be chosen and the timeout aborts the browser's request too. Set HTTP.use_browser_fetch to false to use HTTPRequest instead.
+The server still has to allow CORS, and the browser only exposes the response headers it allows.
