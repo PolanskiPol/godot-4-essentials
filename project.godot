@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 
 SaveSystem="*res://essentials/save_system/save_system.gd"
 ThreadedSceneChanger="*res://essentials/threaded_loading/threaded_scene_changer.gd"
+Config="*res://essentials/config/config.gd"
 
 [editor_plugins]
 

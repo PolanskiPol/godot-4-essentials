@@ -132,6 +132,66 @@ func _on_scene_changed(_path) -> void:
 ```
 Every hold() must be followed by a release(), or the scene change will wait forever.
 
+## Config
+#### Game configuration (settings) applied at once and saved with the SaveSystem
+The configuration of the game is a Resource, ConfigData, loaded by the Config autoload from a config file (through the SaveSystem and GRON) when the game opens. Changing any of its values applies it at once and saves it (half a second after the last change, so dragging a slider doesn't write on every step).
+
+##### Configuring the Config
+1. Add the SaveSystem autoload (see Save System)
+2. Add config.gd as a singleton (autoload) named Config, after the SaveSystem
+3. Optional: change the constants at the top of config.gd (file name, fallback language, layers of the overlays, offered resolutions...)
+
+##### Changing the configuration
+```gdscript
+Config.data.vsync_mode = ConfigData.VSyncMode.DISABLED
+Config.data.set_bus_volume(&"Music", 0.5)
+Config.reset_to_defaults()
+Config.config_changed.connect(func(data : ConfigData) -> void: print(data.field_of_view))
+```
+
+##### What is applied by the Config
+- Display: window mode, screen, resolution, VSync, FPS limit (and its own limit while the window isn't focused), render scale, upscaling (FSR 1/2) and its sharpness, FPS counter
+- Quality: preset (low, medium, high, custom), antialiasing, post-processing, textures, texture filtering, mesh detail (LOD), global illumination, volumetric fog, shadows (distance, resolution, filtering, splits), SSAO, SSIL, SSR, glow
+- Image: brightness, contrast and saturation of every environment, film grain, colorblind filter
+- Audio: a volume and a mute for every bus of the project (detected from the bus layout, 1 is the volume of the bus in the layout), mono audio, output device, mute while the window isn't focused
+- Interface: language (from the loaded translations), interface scale
+- Controls: the inputs chosen by the player for each action (keyboard, controller and an extra one), and the deadzone of the actions with sticks or triggers
+
+The options of the environments and lights are applied to every WorldEnvironment, Camera3D environment and Light3D that enters the tree, and they never go above what they were made with (a disabled SSAO is never turned on). The options the renderer doesn't have fall back to the closest one (FSR and TAA are only in Forward+).
+- Add a Camera3D to the group config_fov (Config.FOV_GROUP) for it to get the field of view
+- Add a SubViewport to the group config_viewport (Config.VIEWPORT_GROUP) for it to get the quality of the root viewport (split screen...)
+
+##### What is read by the game
+Some values depend on how each game uses them, so they are only stored: the sensitivities and the inverted axes (ConfigData.get_look_sensitivity(joypad), negative on inverted axes), the camera shake (get_camera_shake_scale()) and the subtitles. Read them and listen to config_changed. The vibration is done with Config.vibrate(weak, strong, duration), scaled by the configuration. Config.is_using_joypad(), Config.get_controller_icons() and Config.get_event_text(event) help showing the right input prompts.
+
+##### [Scene] SCN_ConfigMenu
+A ready to use menu (essentials/config/config_menu.tscn) with every option, in sections: game, controls, display, graphics, audio and interface. It is a prototype without theme: give it the theme of your game or edit the scene to change how it looks, every row keeps working as long as it keeps its children (see the docs of each Config* row script).
+- Every option has a show_ export: disabled, its row is hidden (the value is still loaded and applied). A group or a section left without options is hidden too
+- remappable_actions: actions shown in the controls, empty for every action made in the project. action_names gives them a name to show
+- hidden_audio_buses: buses without a row in the audio section
+- back_action (ui_cancel), previous_section_action (ui_page_up) and next_section_action (ui_page_down)
+- Emits back_requested when the player goes back, hide it then
+
+New rows can be added to the scene with the scripts in essentials/config/rows (ConfigSlider, ConfigCheckBox, ConfigChoices, ConfigOptions) setting their property to the one of ConfigData they change. Add a show_<property> export to the menu to be able to disable it.
+
+## Pause Menu
+#### Pause menu with access to the configuration
+##### [Scene] SCN_PauseMenu
+A ready to use pause menu (essentials/pause_menu/pause_menu.tscn) with buttons to resume, open the configuration (SCN_ConfigMenu), go to the main menu and quit. It is a prototype without theme, like SCN_ConfigMenu.
+1. Add the scene as an autoload (e.g. PauseMenu), or into the scenes where the game can be paused
+2. Configure its exports:
+- pause_action: opens and closes the menu (ui_cancel by default)
+- back_action: goes back from the configuration and closes the menu from its main page (ui_cancel by default)
+- pause_tree: pauses the tree while the menu is open (true by default). Without it, check is_open() before taking the inputs of the player
+- config_enabled and config_menu_scene: shows the button of the configuration and the menu it opens (needs the Config autoload)
+- main_menu_scene: shows the button to go to the main menu (changed through the ThreadedSceneChanger if it is an autoload)
+- quit_enabled: shows the button to quit (never on the web)
+- show_mouse: shows the mouse while open and gives it back as it was
+- locked: it can't be opened (main menu, loading screens...)
+- close_on_scene_change: closes when the scene changes
+
+With the Config autoload it also opens when the window loses the focus (ConfigData.pause_on_focus_lost). Use open(), close(), toggle(), is_open() and the signals opened and closed to connect it with the game.
+
 ## GRON
 #### Universal serializer from any Resource to JSON and back
 GRON is a static class that serializes any Resource to JSON and deserializes it back to an equivalent Resource: nested and shared sub-resources, typed Arrays and Dictionaries and every built-in type are supported without precision loss.

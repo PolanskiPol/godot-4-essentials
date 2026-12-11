@@ -1,0 +1,1693 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://essentials/config/config_menu.gd" id="1_5a2f2"]
+[ext_resource type="Script" path="res://essentials/config/rows/config_check_box.gd" id="2_ufy7t"]
+[ext_resource type="Script" path="res://essentials/config/rows/config_slider.gd" id="3_b7a76"]
+[ext_resource type="Script" path="res://essentials/config/rows/config_input_row.gd" id="4_m3ol8"]
+[ext_resource type="Script" path="res://essentials/config/rows/config_choices.gd" id="5_i6r1b"]
+[ext_resource type="Script" path="res://essentials/config/rows/config_options.gd" id="6_ulsno"]
+[ext_resource type="Script" path="res://essentials/config/rows/config_bus_row.gd" id="7_2nljh"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_p6lvj"]
+
+[node name="ConfigMenu" type="Control" unique_id=1006101220]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5a2f2")
+
+[node name="Background" type="ColorRect" parent="." unique_id=327694477]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1853807542]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08
+anchor_top = 0.06
+anchor_right = 0.92
+anchor_bottom = 0.94
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Panel" unique_id=793417436]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="SectionBar" type="HBoxContainer" parent="Panel/Content" unique_id=329653522]
+layout_mode = 2
+
+[node name="PreviousButton" type="Button" parent="Panel/Content/SectionBar" unique_id=2076412230]
+unique_name_in_owner = true
+layout_mode = 2
+text = "<"
+
+[node name="SectionButtons" type="HBoxContainer" parent="Panel/Content/SectionBar" unique_id=97566998]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="GameButton" type="Button" parent="Panel/Content/SectionBar/SectionButtons" unique_id=1265921724]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_p6lvj")
+text = "Game"
+
+[node name="ControlsButton" type="Button" parent="Panel/Content/SectionBar/SectionButtons" unique_id=1940617100]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_p6lvj")
+text = "Controls"
+
+[node name="DisplayButton" type="Button" parent="Panel/Content/SectionBar/SectionButtons" unique_id=1677206668]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_p6lvj")
+text = "Display"
+
+[node name="GraphicsButton" type="Button" parent="Panel/Content/SectionBar/SectionButtons" unique_id=360439162]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_p6lvj")
+text = "Graphics"
+
+[node name="AudioButton" type="Button" parent="Panel/Content/SectionBar/SectionButtons" unique_id=1572916185]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_p6lvj")
+text = "Audio"
+
+[node name="InterfaceButton" type="Button" parent="Panel/Content/SectionBar/SectionButtons" unique_id=729634003]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_p6lvj")
+text = "Interface"
+
+[node name="NextButton" type="Button" parent="Panel/Content/SectionBar" unique_id=2074431176]
+unique_name_in_owner = true
+layout_mode = 2
+text = ">"
+
+[node name="HSeparator" type="HSeparator" parent="Panel/Content" unique_id=719878097]
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/Content" unique_id=2132538208]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Pages" type="MarginContainer" parent="Panel/Content/Scroll" unique_id=186718481]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_right = 12
+
+[node name="GamePage" type="VBoxContainer" parent="Panel/Content/Scroll/Pages" unique_id=606396265]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="GameGroup" type="VBoxContainer" parent="Panel/Content/Scroll/Pages/GamePage" unique_id=1354140612]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/GameGroup" unique_id=983665659]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Game"
+
+[node name="PauseOnFocusLost" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GamePage/GameGroup" unique_id=609182137]
+layout_mode = 2
+script = ExtResource("2_ufy7t")
+property = &"pause_on_focus_lost"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/GameGroup/PauseOnFocusLost" unique_id=1423950337]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Pause When Unfocused"
+
+[node name="CheckBox" type="CheckBox" parent="Panel/Content/Scroll/Pages/GamePage/GameGroup/PauseOnFocusLost" unique_id=1601624777]
+layout_mode = 2
+
+[node name="FieldOfView" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GamePage/GameGroup" unique_id=592139658]
+layout_mode = 2
+script = ExtResource("3_b7a76")
+suffix = "°"
+property = &"field_of_view"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/GameGroup/FieldOfView" unique_id=397598604]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Field of View"
+
+[node name="Slider" type="HSlider" parent="Panel/Content/Scroll/Pages/GamePage/GameGroup/FieldOfView" unique_id=673082326]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 50.0
+max_value = 120.0
+value = 50.0
+
+[node name="Value" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/GameGroup/FieldOfView" unique_id=14516642]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="CameraShake" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GamePage/GameGroup" unique_id=1063202023]
+layout_mode = 2
+script = ExtResource("3_b7a76")
+display_scale = 100.0
+suffix = "%"
+property = &"camera_shake_intensity"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/GameGroup/CameraShake" unique_id=60050905]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Camera Shake"
+
+[node name="Slider" type="HSlider" parent="Panel/Content/Scroll/Pages/GamePage/GameGroup/CameraShake" unique_id=795396803]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 200.0
+step = 5.0
+
+[node name="Value" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/GameGroup/CameraShake" unique_id=1589372238]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="MouseGroup" type="VBoxContainer" parent="Panel/Content/Scroll/Pages/GamePage" unique_id=1606018650]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/MouseGroup" unique_id=187745178]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Mouse and Keyboard"
+
+[node name="MouseSensitivity" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GamePage/MouseGroup" unique_id=1806507742]
+layout_mode = 2
+script = ExtResource("3_b7a76")
+display_scale = 100.0
+suffix = "%"
+property = &"mouse_sensitivity"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/MouseGroup/MouseSensitivity" unique_id=1303401284]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sensitivity"
+
+[node name="Slider" type="HSlider" parent="Panel/Content/Scroll/Pages/GamePage/MouseGroup/MouseSensitivity" unique_id=1105722389]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 10.0
+max_value = 300.0
+step = 5.0
+value = 10.0
+
+[node name="Value" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/MouseGroup/MouseSensitivity" unique_id=360403861]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="MouseSensitivityHorizontal" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GamePage/MouseGroup" unique_id=1047647977]
+layout_mode = 2
+script = ExtResource("3_b7a76")
+display_scale = 100.0
+suffix = "%"
+property = &"mouse_sensitivity_horizontal"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/MouseGroup/MouseSensitivityHorizontal" unique_id=2042936686]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Horizontal Sensitivity"
+
+[node name="Slider" type="HSlider" parent="Panel/Content/Scroll/Pages/GamePage/MouseGroup/MouseSensitivityHorizontal" unique_id=938008208]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 10.0
+max_value = 300.0
+step = 5.0
+value = 10.0
+
+[node name="Value" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/MouseGroup/MouseSensitivityHorizontal" unique_id=1654601749]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="MouseSensitivityVertical" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GamePage/MouseGroup" unique_id=1635059586]
+layout_mode = 2
+script = ExtResource("3_b7a76")
+display_scale = 100.0
+suffix = "%"
+property = &"mouse_sensitivity_vertical"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/MouseGroup/MouseSensitivityVertical" unique_id=35643393]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Vertical Sensitivity"
+
+[node name="Slider" type="HSlider" parent="Panel/Content/Scroll/Pages/GamePage/MouseGroup/MouseSensitivityVertical" unique_id=186826593]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 10.0
+max_value = 300.0
+step = 5.0
+value = 10.0
+
+[node name="Value" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/MouseGroup/MouseSensitivityVertical" unique_id=1228120340]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="InvertMouseX" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GamePage/MouseGroup" unique_id=1450874762]
+layout_mode = 2
+script = ExtResource("2_ufy7t")
+property = &"invert_mouse_x"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/MouseGroup/InvertMouseX" unique_id=1692256103]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Invert Horizontal Axis"
+
+[node name="CheckBox" type="CheckBox" parent="Panel/Content/Scroll/Pages/GamePage/MouseGroup/InvertMouseX" unique_id=1197311144]
+layout_mode = 2
+
+[node name="InvertMouseY" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GamePage/MouseGroup" unique_id=1142502021]
+layout_mode = 2
+script = ExtResource("2_ufy7t")
+property = &"invert_mouse_y"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/MouseGroup/InvertMouseY" unique_id=1981036158]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Invert Vertical Axis"
+
+[node name="CheckBox" type="CheckBox" parent="Panel/Content/Scroll/Pages/GamePage/MouseGroup/InvertMouseY" unique_id=2105574835]
+layout_mode = 2
+
+[node name="ControllerGroup" type="VBoxContainer" parent="Panel/Content/Scroll/Pages/GamePage" unique_id=648357538]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup" unique_id=89409533]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Controller"
+
+[node name="JoypadSensitivity" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup" unique_id=142237014]
+layout_mode = 2
+script = ExtResource("3_b7a76")
+display_scale = 100.0
+suffix = "%"
+property = &"joypad_sensitivity"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup/JoypadSensitivity" unique_id=1998263704]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sensitivity"
+
+[node name="Slider" type="HSlider" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup/JoypadSensitivity" unique_id=1380437587]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 10.0
+max_value = 300.0
+step = 5.0
+value = 10.0
+
+[node name="Value" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup/JoypadSensitivity" unique_id=1832645321]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="JoypadSensitivityHorizontal" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup" unique_id=1198850052]
+layout_mode = 2
+script = ExtResource("3_b7a76")
+display_scale = 100.0
+suffix = "%"
+property = &"joypad_sensitivity_horizontal"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup/JoypadSensitivityHorizontal" unique_id=1369124710]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Horizontal Sensitivity"
+
+[node name="Slider" type="HSlider" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup/JoypadSensitivityHorizontal" unique_id=2039836165]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 10.0
+max_value = 300.0
+step = 5.0
+value = 10.0
+
+[node name="Value" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup/JoypadSensitivityHorizontal" unique_id=991821712]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="JoypadSensitivityVertical" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup" unique_id=1288330107]
+layout_mode = 2
+script = ExtResource("3_b7a76")
+display_scale = 100.0
+suffix = "%"
+property = &"joypad_sensitivity_vertical"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup/JoypadSensitivityVertical" unique_id=1487115195]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Vertical Sensitivity"
+
+[node name="Slider" type="HSlider" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup/JoypadSensitivityVertical" unique_id=2035890354]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 10.0
+max_value = 300.0
+step = 5.0
+value = 10.0
+
+[node name="Value" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup/JoypadSensitivityVertical" unique_id=289371790]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="InvertJoypadX" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup" unique_id=1402182068]
+layout_mode = 2
+script = ExtResource("2_ufy7t")
+property = &"invert_joypad_x"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup/InvertJoypadX" unique_id=339456822]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Invert Horizontal Axis"
+
+[node name="CheckBox" type="CheckBox" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup/InvertJoypadX" unique_id=711937264]
+layout_mode = 2
+
+[node name="InvertJoypadY" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup" unique_id=1840189391]
+layout_mode = 2
+script = ExtResource("2_ufy7t")
+property = &"invert_joypad_y"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup/InvertJoypadY" unique_id=85139187]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Invert Vertical Axis"
+
+[node name="CheckBox" type="CheckBox" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup/InvertJoypadY" unique_id=1328536801]
+layout_mode = 2
+
+[node name="Deadzone" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup" unique_id=1326578604]
+layout_mode = 2
+script = ExtResource("3_b7a76")
+display_scale = 100.0
+suffix = "%"
+property = &"joypad_deadzone"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup/Deadzone" unique_id=1376001924]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Deadzone"
+
+[node name="Slider" type="HSlider" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup/Deadzone" unique_id=1374739437]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 5.0
+max_value = 90.0
+value = 5.0
+
+[node name="Value" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup/Deadzone" unique_id=414913903]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="Vibration" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup" unique_id=1720347314]
+layout_mode = 2
+script = ExtResource("3_b7a76")
+display_scale = 100.0
+suffix = "%"
+property = &"vibration_intensity"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup/Vibration" unique_id=1341749099]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Vibration"
+
+[node name="Slider" type="HSlider" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup/Vibration" unique_id=1812316730]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Value" type="Label" parent="Panel/Content/Scroll/Pages/GamePage/ControllerGroup/Vibration" unique_id=908135095]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="ControlsPage" type="VBoxContainer" parent="Panel/Content/Scroll/Pages" unique_id=1951241337]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/ControlsPage" unique_id=410193453]
+layout_mode = 2
+
+[node name="Action" type="Label" parent="Panel/Content/Scroll/Pages/ControlsPage/Header" unique_id=1684126280]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Action"
+
+[node name="Keyboard" type="Label" parent="Panel/Content/Scroll/Pages/ControlsPage/Header" unique_id=149148640]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+text = "Keyboard"
+horizontal_alignment = 1
+
+[node name="Joypad" type="Label" parent="Panel/Content/Scroll/Pages/ControlsPage/Header" unique_id=341325195]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+text = "Controller"
+horizontal_alignment = 1
+
+[node name="Extra" type="Label" parent="Panel/Content/Scroll/Pages/ControlsPage/Header" unique_id=1334339994]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+text = "Extra"
+horizontal_alignment = 1
+
+[node name="ResetSpace" type="Control" parent="Panel/Content/Scroll/Pages/ControlsPage/Header" unique_id=614674966]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+
+[node name="InputRows" type="VBoxContainer" parent="Panel/Content/Scroll/Pages/ControlsPage" unique_id=1708817061]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="InputRowTemplate" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/ControlsPage/InputRows" unique_id=851305236]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("4_m3ol8")
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/ControlsPage/InputRows/InputRowTemplate" unique_id=733546536]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Action"
+
+[node name="Keyboard" type="Button" parent="Panel/Content/Scroll/Pages/ControlsPage/InputRows/InputRowTemplate" unique_id=1281019833]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+text = "—"
+clip_text = true
+
+[node name="Joypad" type="Button" parent="Panel/Content/Scroll/Pages/ControlsPage/InputRows/InputRowTemplate" unique_id=981671211]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+text = "—"
+clip_text = true
+
+[node name="Extra" type="Button" parent="Panel/Content/Scroll/Pages/ControlsPage/InputRows/InputRowTemplate" unique_id=336895857]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+text = "—"
+clip_text = true
+
+[node name="Reset" type="Button" parent="Panel/Content/Scroll/Pages/ControlsPage/InputRows/InputRowTemplate" unique_id=929252614]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+tooltip_text = "Reset"
+text = "↺"
+
+[node name="ResetControlsButton" type="Button" parent="Panel/Content/Scroll/Pages/ControlsPage" unique_id=1358434451]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Reset Controls"
+
+[node name="DisplayPage" type="VBoxContainer" parent="Panel/Content/Scroll/Pages" unique_id=866419731]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="WindowGroup" type="VBoxContainer" parent="Panel/Content/Scroll/Pages/DisplayPage" unique_id=1748004344]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup" unique_id=1981314695]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Window"
+
+[node name="WindowMode" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup" unique_id=1387377591]
+layout_mode = 2
+script = ExtResource("5_i6r1b")
+property = &"window_mode"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup/WindowMode" unique_id=412439499]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Window Mode"
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup/WindowMode" unique_id=1471854092]
+layout_mode = 2
+
+[node name="Option0" type="Button" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup/WindowMode/Buttons" unique_id=360620271]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Windowed"
+
+[node name="Option1" type="Button" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup/WindowMode/Buttons" unique_id=15710192]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Borderless"
+
+[node name="Option2" type="Button" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup/WindowMode/Buttons" unique_id=1947565804]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Fullscreen"
+
+[node name="Screen" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup" unique_id=1199024094]
+layout_mode = 2
+script = ExtResource("6_ulsno")
+items_source = 2
+property = &"screen"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup/Screen" unique_id=344063179]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Screen"
+
+[node name="Options" type="OptionButton" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup/Screen" unique_id=986198875]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+fit_to_longest_item = false
+
+[node name="Resolution" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup" unique_id=1340954439]
+layout_mode = 2
+script = ExtResource("6_ulsno")
+items_source = 4
+property = &"resolution"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup/Resolution" unique_id=1749286260]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Resolution"
+
+[node name="Options" type="OptionButton" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup/Resolution" unique_id=591060613]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+fit_to_longest_item = false
+
+[node name="VSync" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup" unique_id=1320045141]
+layout_mode = 2
+script = ExtResource("5_i6r1b")
+property = &"vsync_mode"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup/VSync" unique_id=1030344902]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "VSync"
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup/VSync" unique_id=1761579991]
+layout_mode = 2
+
+[node name="Option0" type="Button" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup/VSync/Buttons" unique_id=543928333]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Off"
+
+[node name="Option1" type="Button" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup/VSync/Buttons" unique_id=471344161]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "On"
+
+[node name="Option2" type="Button" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup/VSync/Buttons" unique_id=762382772]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Adaptive"
+
+[node name="MaxFps" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup" unique_id=1672691918]
+layout_mode = 2
+script = ExtResource("6_ulsno")
+values = [0, 30, 60, 120, 144, 165, 240]
+property = &"max_fps"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup/MaxFps" unique_id=1590961233]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "FPS Limit"
+
+[node name="Options" type="OptionButton" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup/MaxFps" unique_id=694512921]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+selected = 0
+fit_to_longest_item = false
+item_count = 7
+popup/item_0/text = "Unlimited"
+popup/item_0/id = 0
+popup/item_1/text = "30"
+popup/item_1/id = 1
+popup/item_2/text = "60"
+popup/item_2/id = 2
+popup/item_3/text = "120"
+popup/item_3/id = 3
+popup/item_4/text = "144"
+popup/item_4/id = 4
+popup/item_5/text = "165"
+popup/item_5/id = 5
+popup/item_6/text = "240"
+popup/item_6/id = 6
+
+[node name="BackgroundMaxFps" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup" unique_id=73946665]
+layout_mode = 2
+script = ExtResource("6_ulsno")
+values = [0, 10, 15, 30, 60]
+property = &"background_max_fps"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup/BackgroundMaxFps" unique_id=400621091]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "FPS Limit in Background"
+
+[node name="Options" type="OptionButton" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup/BackgroundMaxFps" unique_id=1356804093]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+selected = 0
+fit_to_longest_item = false
+item_count = 5
+popup/item_0/text = "Same"
+popup/item_0/id = 0
+popup/item_1/text = "10"
+popup/item_1/id = 1
+popup/item_2/text = "15"
+popup/item_2/id = 2
+popup/item_3/text = "30"
+popup/item_3/id = 3
+popup/item_4/text = "60"
+popup/item_4/id = 4
+
+[node name="ShowFps" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup" unique_id=1240510301]
+layout_mode = 2
+script = ExtResource("2_ufy7t")
+property = &"show_fps"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup/ShowFps" unique_id=6918704]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Show FPS"
+
+[node name="CheckBox" type="CheckBox" parent="Panel/Content/Scroll/Pages/DisplayPage/WindowGroup/ShowFps" unique_id=1150017605]
+layout_mode = 2
+
+[node name="RenderGroup" type="VBoxContainer" parent="Panel/Content/Scroll/Pages/DisplayPage" unique_id=2035270563]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="Panel/Content/Scroll/Pages/DisplayPage/RenderGroup" unique_id=959533804]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Rendering"
+
+[node name="RenderScale" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/DisplayPage/RenderGroup" unique_id=548246556]
+layout_mode = 2
+script = ExtResource("6_ulsno")
+values = [0.5, 0.59, 0.67, 0.77, 0.85, 1.0]
+property = &"render_scale"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/DisplayPage/RenderGroup/RenderScale" unique_id=1498643621]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Render Resolution"
+
+[node name="Options" type="OptionButton" parent="Panel/Content/Scroll/Pages/DisplayPage/RenderGroup/RenderScale" unique_id=326699196]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+selected = 0
+fit_to_longest_item = false
+item_count = 6
+popup/item_0/text = "50%"
+popup/item_0/id = 0
+popup/item_1/text = "59%"
+popup/item_1/id = 1
+popup/item_2/text = "67%"
+popup/item_2/id = 2
+popup/item_3/text = "77%"
+popup/item_3/id = 3
+popup/item_4/text = "85%"
+popup/item_4/id = 4
+popup/item_5/text = "100%"
+popup/item_5/id = 5
+
+[node name="Upscaling" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/DisplayPage/RenderGroup" unique_id=1057846802]
+layout_mode = 2
+script = ExtResource("6_ulsno")
+values = [0, 1, 2]
+property = &"upscaling_mode"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/DisplayPage/RenderGroup/Upscaling" unique_id=1292246218]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Upscaling"
+
+[node name="Options" type="OptionButton" parent="Panel/Content/Scroll/Pages/DisplayPage/RenderGroup/Upscaling" unique_id=1448104783]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+selected = 0
+fit_to_longest_item = false
+item_count = 3
+popup/item_0/text = "Off"
+popup/item_0/id = 0
+popup/item_1/text = "FSR 1"
+popup/item_1/id = 1
+popup/item_2/text = "FSR 2"
+popup/item_2/id = 2
+
+[node name="FsrSharpness" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/DisplayPage/RenderGroup" unique_id=874833607]
+layout_mode = 2
+script = ExtResource("3_b7a76")
+decimals = 1
+property = &"fsr_sharpness"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/DisplayPage/RenderGroup/FsrSharpness" unique_id=1999723621]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "FSR Sharpness"
+
+[node name="Slider" type="HSlider" parent="Panel/Content/Scroll/Pages/DisplayPage/RenderGroup/FsrSharpness" unique_id=2116768839]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 2.0
+step = 0.1
+
+[node name="Value" type="Label" parent="Panel/Content/Scroll/Pages/DisplayPage/RenderGroup/FsrSharpness" unique_id=1806201716]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="ImageGroup" type="VBoxContainer" parent="Panel/Content/Scroll/Pages/DisplayPage" unique_id=1332971444]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="Panel/Content/Scroll/Pages/DisplayPage/ImageGroup" unique_id=679978440]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Image"
+
+[node name="Brightness" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/DisplayPage/ImageGroup" unique_id=1876406592]
+layout_mode = 2
+script = ExtResource("3_b7a76")
+display_scale = 100.0
+suffix = "%"
+property = &"brightness"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/DisplayPage/ImageGroup/Brightness" unique_id=395986959]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Brightness"
+
+[node name="Slider" type="HSlider" parent="Panel/Content/Scroll/Pages/DisplayPage/ImageGroup/Brightness" unique_id=248734142]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 50.0
+max_value = 150.0
+value = 50.0
+
+[node name="Value" type="Label" parent="Panel/Content/Scroll/Pages/DisplayPage/ImageGroup/Brightness" unique_id=219680945]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="Contrast" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/DisplayPage/ImageGroup" unique_id=2101635865]
+layout_mode = 2
+script = ExtResource("3_b7a76")
+display_scale = 100.0
+suffix = "%"
+property = &"contrast"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/DisplayPage/ImageGroup/Contrast" unique_id=2124821330]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Contrast"
+
+[node name="Slider" type="HSlider" parent="Panel/Content/Scroll/Pages/DisplayPage/ImageGroup/Contrast" unique_id=567146446]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 50.0
+max_value = 150.0
+value = 50.0
+
+[node name="Value" type="Label" parent="Panel/Content/Scroll/Pages/DisplayPage/ImageGroup/Contrast" unique_id=1916126305]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="Saturation" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/DisplayPage/ImageGroup" unique_id=1707759441]
+layout_mode = 2
+script = ExtResource("3_b7a76")
+display_scale = 100.0
+suffix = "%"
+property = &"saturation"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/DisplayPage/ImageGroup/Saturation" unique_id=868531895]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Saturation"
+
+[node name="Slider" type="HSlider" parent="Panel/Content/Scroll/Pages/DisplayPage/ImageGroup/Saturation" unique_id=1947970782]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 50.0
+max_value = 150.0
+value = 50.0
+
+[node name="Value" type="Label" parent="Panel/Content/Scroll/Pages/DisplayPage/ImageGroup/Saturation" unique_id=210164804]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="GraphicsPage" type="VBoxContainer" parent="Panel/Content/Scroll/Pages" unique_id=1533588773]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="QualityGroup" type="VBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage" unique_id=1568415619]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup" unique_id=659315959]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Quality"
+
+[node name="QualityPreset" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup" unique_id=333231679]
+layout_mode = 2
+script = ExtResource("5_i6r1b")
+property = &"quality_preset"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/QualityPreset" unique_id=1351098112]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Preset"
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/QualityPreset" unique_id=897659095]
+layout_mode = 2
+
+[node name="Option0" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/QualityPreset/Buttons" unique_id=1392038725]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Low"
+
+[node name="Option1" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/QualityPreset/Buttons" unique_id=66305794]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Medium"
+
+[node name="Option2" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/QualityPreset/Buttons" unique_id=201551411]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "High"
+
+[node name="Option3" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/QualityPreset/Buttons" unique_id=173276252]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Custom"
+
+[node name="Antialiasing" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup" unique_id=544774326]
+layout_mode = 2
+script = ExtResource("6_ulsno")
+values = [0, 1, 2, 3, 4, 5]
+property = &"antialiasing"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/Antialiasing" unique_id=1438861423]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Antialiasing"
+
+[node name="Options" type="OptionButton" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/Antialiasing" unique_id=209191691]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+selected = 0
+fit_to_longest_item = false
+item_count = 6
+popup/item_0/text = "Off"
+popup/item_0/id = 0
+popup/item_1/text = "FXAA"
+popup/item_1/id = 1
+popup/item_2/text = "SMAA"
+popup/item_2/id = 2
+popup/item_3/text = "TAA"
+popup/item_3/id = 3
+popup/item_4/text = "MSAA 2x"
+popup/item_4/id = 4
+popup/item_5/text = "MSAA 4x"
+popup/item_5/id = 5
+
+[node name="PostProcessQuality" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup" unique_id=617042870]
+layout_mode = 2
+script = ExtResource("5_i6r1b")
+property = &"post_process_quality"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/PostProcessQuality" unique_id=2141326800]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Post-Processing"
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/PostProcessQuality" unique_id=1678526744]
+layout_mode = 2
+
+[node name="Option0" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/PostProcessQuality/Buttons" unique_id=2071593668]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Low"
+
+[node name="Option1" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/PostProcessQuality/Buttons" unique_id=904600107]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Medium"
+
+[node name="Option2" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/PostProcessQuality/Buttons" unique_id=135767071]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "High"
+
+[node name="TextureQuality" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup" unique_id=1974804285]
+layout_mode = 2
+script = ExtResource("5_i6r1b")
+property = &"texture_quality"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/TextureQuality" unique_id=828053366]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Textures"
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/TextureQuality" unique_id=166590738]
+layout_mode = 2
+
+[node name="Option0" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/TextureQuality/Buttons" unique_id=858384793]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Low"
+
+[node name="Option1" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/TextureQuality/Buttons" unique_id=608780552]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Medium"
+
+[node name="Option2" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/TextureQuality/Buttons" unique_id=1988294643]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "High"
+
+[node name="TextureFiltering" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup" unique_id=1250942955]
+layout_mode = 2
+script = ExtResource("5_i6r1b")
+property = &"texture_filtering"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/TextureFiltering" unique_id=1564423402]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Texture Filtering"
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/TextureFiltering" unique_id=1931627247]
+layout_mode = 2
+
+[node name="Option0" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/TextureFiltering/Buttons" unique_id=1306929452]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Low"
+
+[node name="Option1" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/TextureFiltering/Buttons" unique_id=1962566024]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Medium"
+
+[node name="Option2" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/TextureFiltering/Buttons" unique_id=905940556]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "High"
+
+[node name="MeshQuality" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup" unique_id=1313751458]
+layout_mode = 2
+script = ExtResource("5_i6r1b")
+property = &"mesh_quality"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/MeshQuality" unique_id=1560178749]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mesh Detail"
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/MeshQuality" unique_id=1035557078]
+layout_mode = 2
+
+[node name="Option0" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/MeshQuality/Buttons" unique_id=203650582]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Low"
+
+[node name="Option1" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/MeshQuality/Buttons" unique_id=559314266]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Medium"
+
+[node name="Option2" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/MeshQuality/Buttons" unique_id=1453735895]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "High"
+
+[node name="GlobalIlluminationQuality" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup" unique_id=1463159183]
+layout_mode = 2
+script = ExtResource("5_i6r1b")
+property = &"global_illumination_quality"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/GlobalIlluminationQuality" unique_id=241106260]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Global Illumination"
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/GlobalIlluminationQuality" unique_id=629849439]
+layout_mode = 2
+
+[node name="Option0" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/GlobalIlluminationQuality/Buttons" unique_id=1993383984]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Low"
+
+[node name="Option1" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/GlobalIlluminationQuality/Buttons" unique_id=1737281225]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Medium"
+
+[node name="Option2" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/GlobalIlluminationQuality/Buttons" unique_id=1624927983]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "High"
+
+[node name="VolumetricQuality" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup" unique_id=802090861]
+layout_mode = 2
+script = ExtResource("5_i6r1b")
+property = &"volumetric_quality"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/VolumetricQuality" unique_id=395928407]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Volumetric Fog"
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/VolumetricQuality" unique_id=800003379]
+layout_mode = 2
+
+[node name="Option0" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/VolumetricQuality/Buttons" unique_id=1464869610]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Low"
+
+[node name="Option1" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/VolumetricQuality/Buttons" unique_id=472815581]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Medium"
+
+[node name="Option2" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/QualityGroup/VolumetricQuality/Buttons" unique_id=815491797]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "High"
+
+[node name="ShadowsGroup" type="VBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage" unique_id=1398003166]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup" unique_id=506941013]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Shadows"
+
+[node name="ShadowQuality" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup" unique_id=1574907673]
+layout_mode = 2
+script = ExtResource("5_i6r1b")
+property = &"shadow_quality"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup/ShadowQuality" unique_id=493695807]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Shadows"
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup/ShadowQuality" unique_id=399797425]
+layout_mode = 2
+
+[node name="Option0" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup/ShadowQuality/Buttons" unique_id=1511002195]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Off"
+
+[node name="Option1" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup/ShadowQuality/Buttons" unique_id=948839435]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Low"
+
+[node name="Option2" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup/ShadowQuality/Buttons" unique_id=957612525]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Medium"
+
+[node name="Option3" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup/ShadowQuality/Buttons" unique_id=2140019968]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "High"
+
+[node name="ShadowResolution" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup" unique_id=424120056]
+layout_mode = 2
+script = ExtResource("5_i6r1b")
+property = &"shadow_resolution"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup/ShadowResolution" unique_id=2139834931]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Shadow Resolution"
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup/ShadowResolution" unique_id=1843239202]
+layout_mode = 2
+
+[node name="Option0" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup/ShadowResolution/Buttons" unique_id=1531888962]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Low"
+
+[node name="Option1" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup/ShadowResolution/Buttons" unique_id=605912747]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Medium"
+
+[node name="Option2" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup/ShadowResolution/Buttons" unique_id=1010836931]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "High"
+
+[node name="ShadowFiltering" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup" unique_id=931554178]
+layout_mode = 2
+script = ExtResource("5_i6r1b")
+property = &"shadow_filtering"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup/ShadowFiltering" unique_id=1769406158]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Shadow Filtering"
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup/ShadowFiltering" unique_id=2045291640]
+layout_mode = 2
+
+[node name="Option0" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup/ShadowFiltering/Buttons" unique_id=404002974]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Low"
+
+[node name="Option1" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup/ShadowFiltering/Buttons" unique_id=1132428502]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Medium"
+
+[node name="Option2" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup/ShadowFiltering/Buttons" unique_id=959602864]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "High"
+
+[node name="ShadowDetail" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup" unique_id=126051807]
+layout_mode = 2
+script = ExtResource("5_i6r1b")
+property = &"shadow_detail"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup/ShadowDetail" unique_id=1077495486]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Shadow Detail"
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup/ShadowDetail" unique_id=1128849475]
+layout_mode = 2
+
+[node name="Option0" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup/ShadowDetail/Buttons" unique_id=3584203]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Low"
+
+[node name="Option1" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup/ShadowDetail/Buttons" unique_id=573861633]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Medium"
+
+[node name="Option2" type="Button" parent="Panel/Content/Scroll/Pages/GraphicsPage/ShadowsGroup/ShadowDetail/Buttons" unique_id=394998041]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "High"
+
+[node name="EffectsGroup" type="VBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage" unique_id=204348912]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="Panel/Content/Scroll/Pages/GraphicsPage/EffectsGroup" unique_id=495804112]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Effects"
+
+[node name="SSAO" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/EffectsGroup" unique_id=1055258833]
+layout_mode = 2
+script = ExtResource("2_ufy7t")
+property = &"ssao_enabled"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GraphicsPage/EffectsGroup/SSAO" unique_id=591595255]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ambient Occlusion"
+
+[node name="CheckBox" type="CheckBox" parent="Panel/Content/Scroll/Pages/GraphicsPage/EffectsGroup/SSAO" unique_id=227022433]
+layout_mode = 2
+
+[node name="SSIL" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/EffectsGroup" unique_id=1493419470]
+layout_mode = 2
+script = ExtResource("2_ufy7t")
+property = &"ssil_enabled"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GraphicsPage/EffectsGroup/SSIL" unique_id=2009670050]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Indirect Lighting"
+
+[node name="CheckBox" type="CheckBox" parent="Panel/Content/Scroll/Pages/GraphicsPage/EffectsGroup/SSIL" unique_id=1335948958]
+layout_mode = 2
+
+[node name="SSR" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/EffectsGroup" unique_id=1542953377]
+layout_mode = 2
+script = ExtResource("2_ufy7t")
+property = &"ssr_enabled"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GraphicsPage/EffectsGroup/SSR" unique_id=1511545325]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Reflections"
+
+[node name="CheckBox" type="CheckBox" parent="Panel/Content/Scroll/Pages/GraphicsPage/EffectsGroup/SSR" unique_id=1917138835]
+layout_mode = 2
+
+[node name="Glow" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/EffectsGroup" unique_id=1574955911]
+layout_mode = 2
+script = ExtResource("2_ufy7t")
+property = &"glow_enabled"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GraphicsPage/EffectsGroup/Glow" unique_id=1563838946]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Glow"
+
+[node name="CheckBox" type="CheckBox" parent="Panel/Content/Scroll/Pages/GraphicsPage/EffectsGroup/Glow" unique_id=303180307]
+layout_mode = 2
+
+[node name="FilmGrain" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/GraphicsPage/EffectsGroup" unique_id=291055378]
+layout_mode = 2
+script = ExtResource("2_ufy7t")
+property = &"film_grain_enabled"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/GraphicsPage/EffectsGroup/FilmGrain" unique_id=32256178]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Film Grain"
+
+[node name="CheckBox" type="CheckBox" parent="Panel/Content/Scroll/Pages/GraphicsPage/EffectsGroup/FilmGrain" unique_id=984870986]
+layout_mode = 2
+
+[node name="AudioPage" type="VBoxContainer" parent="Panel/Content/Scroll/Pages" unique_id=555009282]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="VolumesGroup" type="VBoxContainer" parent="Panel/Content/Scroll/Pages/AudioPage" unique_id=706293295]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="Panel/Content/Scroll/Pages/AudioPage/VolumesGroup" unique_id=1190020511]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Volume"
+
+[node name="BusRows" type="VBoxContainer" parent="Panel/Content/Scroll/Pages/AudioPage/VolumesGroup" unique_id=349165858]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="BusRowTemplate" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/AudioPage/VolumesGroup/BusRows" unique_id=1887849495]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("7_2nljh")
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/AudioPage/VolumesGroup/BusRows/BusRowTemplate" unique_id=2140380519]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Bus"
+
+[node name="Slider" type="HSlider" parent="Panel/Content/Scroll/Pages/AudioPage/VolumesGroup/BusRows/BusRowTemplate" unique_id=1414846590]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Value" type="Label" parent="Panel/Content/Scroll/Pages/AudioPage/VolumesGroup/BusRows/BusRowTemplate" unique_id=1842719339]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="Mute" type="CheckBox" parent="Panel/Content/Scroll/Pages/AudioPage/VolumesGroup/BusRows/BusRowTemplate" unique_id=400252208]
+layout_mode = 2
+text = "Mute"
+
+[node name="OutputGroup" type="VBoxContainer" parent="Panel/Content/Scroll/Pages/AudioPage" unique_id=1388777718]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="Panel/Content/Scroll/Pages/AudioPage/OutputGroup" unique_id=406637440]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Output"
+
+[node name="OutputDevice" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/AudioPage/OutputGroup" unique_id=1623298325]
+layout_mode = 2
+script = ExtResource("6_ulsno")
+items_source = 3
+property = &"audio_output_device"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/AudioPage/OutputGroup/OutputDevice" unique_id=1989520279]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Output Device"
+
+[node name="Options" type="OptionButton" parent="Panel/Content/Scroll/Pages/AudioPage/OutputGroup/OutputDevice" unique_id=513187708]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+fit_to_longest_item = false
+
+[node name="MonoAudio" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/AudioPage/OutputGroup" unique_id=368738328]
+layout_mode = 2
+script = ExtResource("2_ufy7t")
+property = &"mono_audio"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/AudioPage/OutputGroup/MonoAudio" unique_id=1413028380]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mono Audio"
+
+[node name="CheckBox" type="CheckBox" parent="Panel/Content/Scroll/Pages/AudioPage/OutputGroup/MonoAudio" unique_id=219503493]
+layout_mode = 2
+
+[node name="MuteInBackground" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/AudioPage/OutputGroup" unique_id=1277277174]
+layout_mode = 2
+script = ExtResource("2_ufy7t")
+property = &"mute_in_background"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/AudioPage/OutputGroup/MuteInBackground" unique_id=409025579]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mute in Background"
+
+[node name="CheckBox" type="CheckBox" parent="Panel/Content/Scroll/Pages/AudioPage/OutputGroup/MuteInBackground" unique_id=1652545870]
+layout_mode = 2
+
+[node name="InterfacePage" type="VBoxContainer" parent="Panel/Content/Scroll/Pages" unique_id=136939685]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="InterfaceGroup" type="VBoxContainer" parent="Panel/Content/Scroll/Pages/InterfacePage" unique_id=307539897]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="Panel/Content/Scroll/Pages/InterfacePage/InterfaceGroup" unique_id=452998072]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Interface"
+
+[node name="Language" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/InterfacePage/InterfaceGroup" unique_id=942927228]
+layout_mode = 2
+script = ExtResource("6_ulsno")
+items_source = 1
+property = &"language"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/InterfacePage/InterfaceGroup/Language" unique_id=734215557]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Language"
+
+[node name="Options" type="OptionButton" parent="Panel/Content/Scroll/Pages/InterfacePage/InterfaceGroup/Language" unique_id=1236879557]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+fit_to_longest_item = false
+
+[node name="UiScale" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/InterfacePage/InterfaceGroup" unique_id=886607749]
+layout_mode = 2
+script = ExtResource("5_i6r1b")
+values = [0.85, 1.0, 1.15, 1.3]
+property = &"ui_scale"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/InterfacePage/InterfaceGroup/UiScale" unique_id=1281050820]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Interface Size"
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/InterfacePage/InterfaceGroup/UiScale" unique_id=1128763810]
+layout_mode = 2
+
+[node name="Option0" type="Button" parent="Panel/Content/Scroll/Pages/InterfacePage/InterfaceGroup/UiScale/Buttons" unique_id=1434498829]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Small"
+
+[node name="Option1" type="Button" parent="Panel/Content/Scroll/Pages/InterfacePage/InterfaceGroup/UiScale/Buttons" unique_id=1309250822]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Normal"
+
+[node name="Option2" type="Button" parent="Panel/Content/Scroll/Pages/InterfacePage/InterfaceGroup/UiScale/Buttons" unique_id=1285426636]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Large"
+
+[node name="Option3" type="Button" parent="Panel/Content/Scroll/Pages/InterfacePage/InterfaceGroup/UiScale/Buttons" unique_id=818177767]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Huge"
+
+[node name="ControllerIcons" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/InterfacePage/InterfaceGroup" unique_id=2017457869]
+layout_mode = 2
+script = ExtResource("5_i6r1b")
+property = &"controller_icons"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/InterfacePage/InterfaceGroup/ControllerIcons" unique_id=973867064]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Controller Icons"
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/InterfacePage/InterfaceGroup/ControllerIcons" unique_id=1700713531]
+layout_mode = 2
+
+[node name="Option0" type="Button" parent="Panel/Content/Scroll/Pages/InterfacePage/InterfaceGroup/ControllerIcons/Buttons" unique_id=219204509]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Automatic"
+
+[node name="Option1" type="Button" parent="Panel/Content/Scroll/Pages/InterfacePage/InterfaceGroup/ControllerIcons/Buttons" unique_id=574880572]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Xbox"
+
+[node name="Option2" type="Button" parent="Panel/Content/Scroll/Pages/InterfacePage/InterfaceGroup/ControllerIcons/Buttons" unique_id=1534445771]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "PlayStation"
+
+[node name="Option3" type="Button" parent="Panel/Content/Scroll/Pages/InterfacePage/InterfaceGroup/ControllerIcons/Buttons" unique_id=132586516]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Nintendo"
+
+[node name="Subtitles" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/InterfacePage/InterfaceGroup" unique_id=1466482337]
+layout_mode = 2
+script = ExtResource("2_ufy7t")
+property = &"subtitles_enabled"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/InterfacePage/InterfaceGroup/Subtitles" unique_id=1786252942]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Subtitles"
+
+[node name="CheckBox" type="CheckBox" parent="Panel/Content/Scroll/Pages/InterfacePage/InterfaceGroup/Subtitles" unique_id=23597671]
+layout_mode = 2
+
+[node name="AccessibilityGroup" type="VBoxContainer" parent="Panel/Content/Scroll/Pages/InterfacePage" unique_id=1910144100]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="Panel/Content/Scroll/Pages/InterfacePage/AccessibilityGroup" unique_id=1824539908]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Accessibility"
+
+[node name="ColorblindMode" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/InterfacePage/AccessibilityGroup" unique_id=2064464490]
+layout_mode = 2
+script = ExtResource("6_ulsno")
+values = [0, 1, 2, 3]
+property = &"colorblind_mode"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/InterfacePage/AccessibilityGroup/ColorblindMode" unique_id=1120814552]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Colorblind Filter"
+
+[node name="Options" type="OptionButton" parent="Panel/Content/Scroll/Pages/InterfacePage/AccessibilityGroup/ColorblindMode" unique_id=2126677075]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+selected = 0
+fit_to_longest_item = false
+item_count = 4
+popup/item_0/text = "Off"
+popup/item_0/id = 0
+popup/item_1/text = "Protanopia"
+popup/item_1/id = 1
+popup/item_2/text = "Deuteranopia"
+popup/item_2/id = 2
+popup/item_3/text = "Tritanopia"
+popup/item_3/id = 3
+
+[node name="ColorblindIntensity" type="HBoxContainer" parent="Panel/Content/Scroll/Pages/InterfacePage/AccessibilityGroup" unique_id=996057961]
+layout_mode = 2
+script = ExtResource("3_b7a76")
+display_scale = 100.0
+suffix = "%"
+property = &"colorblind_intensity"
+
+[node name="Name" type="Label" parent="Panel/Content/Scroll/Pages/InterfacePage/AccessibilityGroup/ColorblindIntensity" unique_id=1187980241]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Filter Intensity"
+
+[node name="Slider" type="HSlider" parent="Panel/Content/Scroll/Pages/InterfacePage/AccessibilityGroup/ColorblindIntensity" unique_id=1378844124]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Value" type="Label" parent="Panel/Content/Scroll/Pages/InterfacePage/AccessibilityGroup/ColorblindIntensity" unique_id=2064882076]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="HSeparator2" type="HSeparator" parent="Panel/Content" unique_id=1389650432]
+layout_mode = 2
+
+[node name="BottomRow" type="HBoxContainer" parent="Panel/Content" unique_id=1643252311]
+layout_mode = 2
+
+[node name="ResetAllButton" type="Button" parent="Panel/Content/BottomRow" unique_id=1359577908]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reset All"
+
+[node name="Spacer" type="Control" parent="Panel/Content/BottomRow" unique_id=275590007]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BackButton" type="Button" parent="Panel/Content/BottomRow" unique_id=789598867]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"
