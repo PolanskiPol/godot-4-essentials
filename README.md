@@ -192,6 +192,31 @@ A ready to use pause menu (essentials/pause_menu/pause_menu.tscn) with buttons t
 
 With the Config autoload it also opens when the window loses the focus (ConfigData.pause_on_focus_lost). Use open(), close(), toggle(), is_open() and the signals opened and closed to connect it with the game.
 
+## UI Utils
+#### Effects and sounds for any Control, only by adding it to groups
+UI Utils is an addon (addons/ui_utils), it needs nothing else of this repository. Enable it in Project Settings > Plugins: it adds the UIUtils autoload and the global groups, named "ui_util:<event>:<effect>" (e.g. ui_util:on_focus:expand), with their description. Add the groups to your Controls and call the effects from code if needed (UIUtils.shake(control), UIUtils.fade_in(control)...).
+
+##### Sounds
+The sounds are in 'res://ui_utils/config/sfx/<event>/<variant>/', out of the addon. If 'res://ui_utils/config/sfx' doesn't exist when the addon is loaded, it is created with the default sounds; after that the addon never changes it, so add, replace or remove the sounds you want.
+- The group ui_util:on_click:play_sfx:main plays a random sound of click/main (play_sfx_pitched also changes its pitch). ui_util:on_focus uses the folders focus and unfocus
+- Add a folder to have a new variant: with click/heavy, the groups ui_util:on_click:play_sfx:heavy and play_sfx_pitched:heavy are registered by themselves. Removing the folder doesn't unregister them
+- Moving the focus from a Control to another only plays the focus sound, the unfocus one is for when nothing gets it
+- UIUtils.focus_silently(control) gives the focus without sounds, like the first button of a menu when it opens
+
+##### Configuration
+The scales, durations, pitch and audio bus (SFX by default, Master if there isn't one) are in 'res://ui_utils/config/ui_utils_config.tres', a UIUtilsConfig also created by the addon if it doesn't exist. It can be changed while playing too, with UIUtils.config.
+
+##### Theme variations
+Buttons already have their states (hover, pressed, focus...) in the theme. For the rest (panels, labels...) the look can change with these groups:
+- ui_util:on_focus:variation: while focused, a Control with the theme type variation Card switches to CardFocus
+- ui_util:on_click:variation: while pressed, it switches to CardPressed
+
+A Control without variation uses its class (Panel: PanelFocus). If the theme doesn't have the variation nothing changes, so the same scene works with any theme.
+
+In the theme, add CardFocus with Card as its base type and define only what changes. Keep the same content margins so the layout doesn't jump.
+
+For special cases, ui_util:on_focus:variation:<name> and ui_util:on_click:variation:<name> switch to <name>, with a warning in debug if the theme doesn't have it. They depend on each theme, so the addon doesn't register them.
+
 ## GRON
 #### Universal serializer from any Resource to JSON and back
 GRON is a static class that serializes any Resource to JSON and deserializes it back to an equivalent Resource: nested and shared sub-resources, typed Arrays and Dictionaries and every built-in type are supported without precision loss.
@@ -222,6 +247,7 @@ fetch(url, options) takes the same options as JavaScript's fetch():
 - form: Dictionary sent URL-encoded like an HTML form, with its Content-Type
 - timeout: seconds to wait before giving up, 0 (default) waits forever
 - credentials: web only, "omit", "same-origin" (default) or "include"
+- keepalive: web only, true to finish the request even if the page is closed meanwhile (bodies up to 60 KB)
 ```gdscript
 var response : HTTPResponse = await HTTP.fetch("https://example.com/api/login", {
 	"method": "POST",

@@ -24,6 +24,10 @@ static var use_browser_fetch : bool = true
 ## Directory where [method download] saves the files outside of web exports.
 static var downloads_directory : String = "user://downloads"
 
+## Biggest body, in bytes, sent with the option [code]keepalive[/code]. The limit of the browsers is 64 KB,
+## shared by all the requests on their way.
+const KEEPALIVE_MAX_BODY : int = 60000
+
 const _METHODS : Dictionary[String, int] = {
 	"GET": HTTPClient.METHOD_GET,
 	"HEAD": HTTPClient.METHOD_HEAD,
@@ -52,6 +56,8 @@ static var _callback_count : int = 0
 ## like an HTML form (see [method form_body]).
 ## [br]- [code]timeout[/code]: seconds to wait before giving up. 0 (default) waits forever.
 ## [br]- [code]credentials[/code]: web only, "omit", "same-origin" (default) or "include", as in JavaScript.
+## [br]- [code]keepalive[/code]: web only, if true the request goes on even if the page is closed meanwhile, to save something
+## when the player leaves. Browsers refuse it for big bodies: over [constant KEEPALIVE_MAX_BODY] it's sent without it.
 static func fetch(url : String, options : Dictionary = {}) -> HTTPResponse:
 	var headers : Dictionary[String, String] = headers_to_dictionary(options.get("headers", {}))
 	var body : PackedByteArray = PackedByteArray()
@@ -76,7 +82,15 @@ static func fetch(url : String, options : Dictionary = {}) -> HTTPResponse:
 	var timeout : float = float(options.get("timeout", 0.0))
 
 	if(OS.has_feature("web") and use_browser_fetch):
-		return await _fetch_browser(url, method, headers, body, timeout, str(options.get("credentials", "same-origin")))
+		return await _fetch_browser(
+			url,
+			method,
+			headers,
+			body,
+			timeout,
+			str(options.get("credentials", "same-origin")),
+			bool(options.get("keepalive", false)) and body.size() <= KEEPALIVE_MAX_BODY
+		)
 	return await _fetch_native(url, method, headers, body, timeout)
 
 ## Same as [method fetch], but returns the answer parsed as JSON directly (see [method HTTPResponse.json]).
@@ -261,7 +275,8 @@ static func _fetch_browser(
 	headers : Dictionary[String, String],
 	body : PackedByteArray,
 	timeout : float,
-	credentials : String
+	credentials : String,
+	keepalive : bool
 ) -> HTTPResponse:
 	var response : HTTPResponse = HTTPResponse.new()
 	response.url = url
@@ -296,6 +311,7 @@ static func _fetch_browser(
 		"body": Marshalls.raw_to_base64(body) if !body.is_empty() else null,
 		"credentials": credentials,
 		"timeout": timeout,
+		"keepalive": keepalive,
 	}
 
 	JavaScriptBridge.eval("""
@@ -316,7 +332,7 @@ static func _fetch_browser(
 			return btoa(binary);
 		};
 
-		const init = {method: config.method, headers: config.headers, credentials: config.credentials};
+		const init = {method: config.method, headers: config.headers, credentials: config.credentials, keepalive: config.keepalive};
 		if (config.body !== null) {
 			init.body = Uint8Array.from(atob(config.body), (c) => c.charCodeAt(0));
 		}
