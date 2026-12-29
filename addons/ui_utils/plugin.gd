@@ -21,6 +21,7 @@ const SFX_EVENT_DIRS : Dictionary[String, Array] = {
 	"on_cancel": ["cancel"],
 }
 const GROUPS : Dictionary[StringName, String] = {
+	&"ui_util:autofocus": "Gets the focus, without its sound, every time it or any of its parents is shown.",
 	&"ui_util:on_focus:expand": "On focus: expand.",
 	&"ui_util:on_focus:outline": "On focus: outline what the node draws (a texture: TextureRect, TextureButton...).",
 	&"ui_util:on_focus:variation": "On focus: switch to its theme type variation ended in Focus (Card: CardFocus), if the theme has it.",

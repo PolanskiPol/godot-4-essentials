@@ -193,8 +193,17 @@ A ready to use pause menu (essentials/pause_menu/pause_menu.tscn) with buttons t
 With the Config autoload it also opens when the window loses the focus (ConfigData.pause_on_focus_lost). Use open(), close(), toggle(), is_open() and the signals opened and closed to connect it with the game.
 
 ## UI Utils
-#### Effects and sounds for any Control, only by adding it to groups
+#### Effects and sounds for any Control, only by adding it to groups or adding nodes to it
 UI Utils is an addon (addons/ui_utils), it needs nothing else of this repository. Enable it in Project Settings > Plugins: it adds the UIUtils autoload and the global groups, named "ui_util:<event>:<effect>" (e.g. ui_util:on_focus:expand), with their description. Add the groups to your Controls and call the effects from code if needed (UIUtils.shake(control), UIUtils.fade_in(control)...).
+
+##### Effects as nodes
+The same effects are also nodes: add a CFX{Effect} as a child of any Control and choose what starts it with its 'event'. They need the UIUtils autoload too, and can be mixed with the groups.
+- While the event lasts (On focus, On click, Exist): CFXExpand, CFXContract, CFXOutline, CFXVariation, CFXLoopPulse, CFXLoopPing, CFXLoopSpin
+- Once (also On accept, On cancel): CFXShake, CFXPing, CFXSpin, CFXFadeIn, CFXFadeOut, CFXPlaySFX. On all is for UIUtils.shake_all(), fade_in_all() and fade_out_all()
+- When it or any of its parents is shown (On show): CFXAutofocus
+- With the event By code, call start() and stop()
+
+For the same effect on two events, add two nodes. To create a new one extend AbstractCFX (@tool, so the inspector shows its events) and implement _get_events(), _start() and, if it lasts, _stop(): 'control' is the parent, and 'parent_type' and 'parent_class' what it is.
 
 ##### Sounds
 The sounds are in 'res://ui_utils/config/sfx/<event>/<variant>/', out of the addon. If 'res://ui_utils/config/sfx' doesn't exist when the addon is loaded, it is created with the default sounds; after that the addon never changes it, so add, replace or remove the sounds you want.
@@ -202,6 +211,9 @@ The sounds are in 'res://ui_utils/config/sfx/<event>/<variant>/', out of the add
 - Add a folder to have a new variant: with click/heavy, the groups ui_util:on_click:play_sfx:heavy and play_sfx_pitched:heavy are registered by themselves. Removing the folder doesn't unregister them
 - Moving the focus from a Control to another only plays the focus sound, the unfocus one is for when nothing gets it
 - UIUtils.focus_silently(control) gives the focus without sounds, like the first button of a menu when it opens
+
+##### Autofocus
+Add the group ui_util:autofocus or a CFXAutofocus to the first button of a menu: it gets the focus, without its sound, every time it or any of its parents is shown, and when it enters the tree visible. Use only one for every menu, if several appear at once the last one in the tree keeps it. Its focus mode can't be None.
 
 ##### Configuration
 The scales, durations, pitch and audio bus (SFX by default, Master if there isn't one) are in 'res://ui_utils/config/ui_utils_config.tres', a UIUtilsConfig also created by the addon if it doesn't exist. It can be changed while playing too, with UIUtils.config.
