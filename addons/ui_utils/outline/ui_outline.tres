@@ -1,6 +1,6 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bfjlolakq4au4"]
 
-[ext_resource type="Shader" path="res://addons/ui_utils/outline/2d_outline.gdshader" id="1_outline"]
+[ext_resource type="Shader" uid="uid://ci57dgpc3k52" path="res://addons/ui_utils/outline/2d_outline.gdshader" id="1_outline"]
 
 [resource]
 shader = ExtResource("1_outline")

@@ -1,12 +1,12 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bcgrgc6kuvtl2"]
 
-[ext_resource type="Script" path="res://essentials/config/config_menu.gd" id="1_5a2f2"]
-[ext_resource type="Script" path="res://essentials/config/rows/config_check_box.gd" id="2_ufy7t"]
-[ext_resource type="Script" path="res://essentials/config/rows/config_slider.gd" id="3_b7a76"]
-[ext_resource type="Script" path="res://essentials/config/rows/config_input_row.gd" id="4_m3ol8"]
-[ext_resource type="Script" path="res://essentials/config/rows/config_choices.gd" id="5_i6r1b"]
-[ext_resource type="Script" path="res://essentials/config/rows/config_options.gd" id="6_ulsno"]
-[ext_resource type="Script" path="res://essentials/config/rows/config_bus_row.gd" id="7_2nljh"]
+[ext_resource type="Script" uid="uid://dsy0b321bxrdc" path="res://essentials/config/config_menu.gd" id="1_5a2f2"]
+[ext_resource type="Script" uid="uid://cbxhg7x5kwsry" path="res://essentials/config/rows/config_check_box.gd" id="2_ufy7t"]
+[ext_resource type="Script" uid="uid://v2yborrm3x0h" path="res://essentials/config/rows/config_slider.gd" id="3_b7a76"]
+[ext_resource type="Script" uid="uid://dh12h7u1a8ovd" path="res://essentials/config/rows/config_input_row.gd" id="4_m3ol8"]
+[ext_resource type="Script" uid="uid://droi1fuojo8qa" path="res://essentials/config/rows/config_choices.gd" id="5_i6r1b"]
+[ext_resource type="Script" uid="uid://bpdddmc8h5trc" path="res://essentials/config/rows/config_options.gd" id="6_ulsno"]
+[ext_resource type="Script" uid="uid://brqm74dafqkt7" path="res://essentials/config/rows/config_bus_row.gd" id="7_2nljh"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_p6lvj"]
 

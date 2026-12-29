@@ -4,17 +4,13 @@ class_name CFXLoopPulse
 extends AbstractCFX
 
 
-func _init() -> void:
-	event = Event.FOCUS
+func apply() -> void:
+	if(ui_utils.add_layer(self)): ui_utils.loop_pulse(control)
 
 
-func _get_events() -> Array[Event]:
-	return HELD_EVENTS
+func unapply() -> void:
+	if(ui_utils.remove_layer(self)): ui_utils.stop_loop_pulse(control)
 
 
-func _start() -> void:
-	ui_utils.loop_pulse(control)
-
-
-func _stop() -> void:
-	ui_utils.stop_loop_pulse(control)
+func _lasts() -> bool:
+	return true

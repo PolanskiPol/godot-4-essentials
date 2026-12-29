@@ -22,13 +22,13 @@ const EXIST_OUTLINE : StringName = &"ui_util:exist:outline"
 ## Gets the focus every time it appears: it or any of its parents is shown, or it enters the tree visible
 const AUTOFOCUS : StringName = &"ui_util:autofocus"
 const FOCUS_EXPAND : StringName = &"ui_util:on_focus:expand"
-## Events of the effects that are nodes (see AbstractCFX), by the prefix of the groups that do the same
-const CFX_EVENTS : Dictionary[String, AbstractCFX.Event] = {
-	ON_FOCUS: AbstractCFX.Event.FOCUS,
-	ON_CLICK: AbstractCFX.Event.CLICK,
-	ON_CANCEL: AbstractCFX.Event.CANCEL,
-}
-## Group of the AbstractCFX started by the *_all() functions
+const CLICK_CONTRACT : StringName = &"ui_util:on_click:contract"
+## Of the managers of the effects that are nodes (see AbstractCFXManager), and of the groups that do the same. When several
+## effects change the same of a control the highest one is seen, the last one applied if they have the same
+const PRIORITY_NONE : int = 0
+const PRIORITY_FOCUS : int = 10
+const PRIORITY_CLICK : int = 20
+## Group of the CFXMAll, for the *_all() functions
 const CFX_ALL : StringName = &"_uiu_cfx_all"
 ## Shared by every outlined node: the material it had before is kept in a meta and given back
 const OUTLINE_MATERIAL : ShaderMaterial = preload("outline/ui_outline.tres")
@@ -55,6 +55,8 @@ var _idle_players : Array[AudioStreamPlayer] = []
 var _silent_focus : bool = false
 ## Instance ids of the nodes with every effect of "ui_util:exist:" on, by group
 var _existing : Dictionary[StringName, Dictionary] = {}
+## Effects applied of every control that can share something with others of it, in order, by its instance id
+var _layers : Dictionary[int, Array] = {}
 ## Variations missing in the theme already warned about
 var _warned_variations : Dictionary[StringName, bool] = {}
 
@@ -78,7 +80,7 @@ func _input(event : InputEvent) -> void:
 		var cancelled : Control = _find_with(get_viewport().gui_get_focus_owner(), ON_CANCEL)
 		if(cancelled != null):
 			_play_sfx_of(cancelled, ON_CANCEL, "cancel")
-			_start_effects(cancelled, AbstractCFX.Event.CANCEL)
+			_notify_managers(cancelled, ON_CANCEL, true)
 		return
 	var target : Control = null
 	if(event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT): target = get_viewport().gui_get_hovered_control()
@@ -200,9 +202,8 @@ func get_focused() -> Control:
 func shake_all(strength : float = 1.0, within : Node = null) -> void:
 	for control : Control in get_tree().get_nodes_in_group(&"ui_util:on_all:animate:shake"):
 		if(_is_visible_within(control, within)): shake(control, strength, config.shake_all_vertical)
-	for effect : AbstractCFX in get_tree().get_nodes_in_group(CFX_ALL):
-		if(effect is CFXShake and _is_visible_within(effect.control, within)):
-			shake(effect.control, strength * effect.strength, config.shake_all_vertical)
+	for effect : AbstractCFX in _get_effects_of_all(CFXShake):
+		if(_is_visible_within(effect.control, within)): shake(effect.control, strength * effect.strength, config.shake_all_vertical)
 
 
 func _is_visible_within(control : Control, within : Node) -> bool:
@@ -237,15 +238,55 @@ func size_to_regular(control : Control) -> Tween:
 	return _scale_to(control, 1.0)
 
 
-## To the size it has when it isn't pressed: the one of its effects of focus or existing, else its regular one
-func restore_scale(control : Control) -> Tween:
-	if(control == _focused and control.is_in_group(FOCUS_EXPAND)): return expand(control)
-	for event : AbstractCFX.Event in [AbstractCFX.Event.FOCUS, AbstractCFX.Event.EXIST]:
-		for effect : AbstractCFX in _get_effects(control, event):
-			if(not effect.is_active()): continue
-			if(effect is CFXExpand): return expand(control)
-			if(effect is CFXContract): return contract(control)
-	return size_to_regular(control)
+## To the size of its effect with the highest priority (node or group), else its regular one
+func refresh_scale(control : Control) -> Tween:
+	var priority : int = -1
+	var target : float = 1.0
+	if(control == _pressed and control.is_in_group(CLICK_CONTRACT) and not _is_disabled(control)):
+		priority = PRIORITY_CLICK
+		target = config.contract_scale
+	elif(control == _focused and control.is_in_group(FOCUS_EXPAND)):
+		priority = PRIORITY_FOCUS
+		target = config.expand_scale
+	for effect : AbstractCFX in _get_layers(control):
+		if(not (effect is CFXExpand or effect is CFXContract) or effect.get_priority() <= priority): continue
+		priority = effect.get_priority()
+		target = config.expand_scale if effect is CFXExpand else config.contract_scale
+	return _scale_to(control, target)
+
+
+## Says that the effect is applied, for the ones that share something with others of its control. False if there already
+## was another one of its class, or itself
+func add_layer(effect : AbstractCFX) -> bool:
+	var layers : Array = _layers.get_or_add(effect.control.get_instance_id(), [])
+	var first : bool = not _has_same_class(layers, effect)
+	if(not layers.has(effect)): layers.append(effect)
+	return first
+
+
+## False if it wasn't applied, or if there still is another one of its class
+func remove_layer(effect : AbstractCFX) -> bool:
+	if(not has_layer(effect)): return false
+	var id : int = effect.control.get_instance_id()
+	_layers[id].erase(effect)
+	var last : bool = not _has_same_class(_layers[id], effect)
+	if(_layers[id].is_empty()): _layers.erase(id)
+	return last
+
+
+func has_layer(effect : AbstractCFX) -> bool:
+	return _layers.get(effect.control.get_instance_id(), []).has(effect)
+
+
+func _has_same_class(layers : Array, effect : AbstractCFX) -> bool:
+	return layers.any(func(other : AbstractCFX) -> bool: return other.get_script() == effect.get_script())
+
+
+## The effects applied, the last one first
+func _get_layers(control : Control) -> Array:
+	var layers : Array = _layers.get(control.get_instance_id(), []).duplicate()
+	layers.reverse()
+	return layers
 
 
 ## Shakes it from side to side, fading out. The stronger the farther, and above 1 also the longer. vertical is the part
@@ -387,8 +428,7 @@ func _apply_focus(control : Control, focused : bool) -> void:
 			"animate:loop_ping":
 				if(focused): loop_ping(control)
 				else: stop_loop_ping(control)
-	if(focused): _start_effects(control, AbstractCFX.Event.FOCUS)
-	else: _stop_effects(control, AbstractCFX.Event.FOCUS)
+	_notify_managers(control, ON_FOCUS, focused)
 
 
 func _press(control : Control) -> void:
@@ -398,7 +438,7 @@ func _press(control : Control) -> void:
 	if(is_instance_valid(previous) and previous != control):
 		refresh_outline(previous)
 		refresh_variation(previous)
-		_stop_effects(previous, AbstractCFX.Event.CLICK)
+		_notify_managers(previous, ON_CLICK, false)
 	var disabled : bool = _is_disabled(control)
 	if(not disabled): _play_sfx_of(control, ON_CLICK, "click")
 	refresh_outline(control)
@@ -412,7 +452,7 @@ func _press(control : Control) -> void:
 			"animate:shake": shake(control)
 			"animate:ping": ping(control)
 			"animate:spin": spin(control)
-	_start_effects(control, AbstractCFX.Event.CLICK)
+	_notify_managers(control, ON_CLICK, true)
 
 
 func _release() -> void:
@@ -421,36 +461,37 @@ func _release() -> void:
 	if(not is_instance_valid(control)): return
 	refresh_outline(control)
 	refresh_variation(control)
-	if(control.is_in_group(&"ui_util:on_click:contract")): restore_scale(control)
-	_stop_effects(control, AbstractCFX.Event.CLICK)
+	if(control.is_in_group(CLICK_CONTRACT)): refresh_scale(control)
+	_notify_managers(control, ON_CLICK, false)
 
 
-## The AbstractCFX of the control for that event
-func _get_effects(control : Control, event : AbstractCFX.Event) -> Array[AbstractCFX]:
-	var effects : Array[AbstractCFX] = []
+## The AbstractCFXManager of the control for the event of that prefix
+func _get_managers(control : Control, prefix : String) -> Array[AbstractCFXManager]:
+	var managers : Array[AbstractCFXManager] = []
 	for child : Node in control.get_children():
-		if(child is AbstractCFX and child.control == control and child.event == event): effects.append(child)
+		if(child is AbstractCFXManager and child.control == control and child._get_event() == prefix): managers.append(child)
+	return managers
+
+
+func _notify_managers(control : Control, prefix : String, started : bool) -> void:
+	for manager : AbstractCFXManager in _get_managers(control, prefix): manager._on_event(started)
+
+
+## The manageables of every CFXMAll that are of that class
+func _get_effects_of_all(effect_type : GDScript) -> Array[AbstractCFX]:
+	var effects : Array[AbstractCFX] = []
+	for manager : CFXMAll in get_tree().get_nodes_in_group(CFX_ALL):
+		for effect : AbstractCFX in manager._get_manageables():
+			if(is_instance_of(effect, effect_type) and effect.control != null and not effects.has(effect)): effects.append(effect)
 	return effects
 
 
-func _start_effects(control : Control, event : AbstractCFX.Event) -> void:
-	var effects : Array[AbstractCFX] = _get_effects(control, event)
-	if(event == AbstractCFX.Event.CLICK and _is_disabled(control)):
-		effects = effects.filter(func(effect : AbstractCFX) -> bool: return effect._works_disabled())
-	for effect : AbstractCFX in effects: if(effect._changes_look()): effect.start()
-	for effect : AbstractCFX in effects: if(not effect._changes_look()): effect.start()
-
-
-func _stop_effects(control : Control, event : AbstractCFX.Event) -> void:
-	for effect : AbstractCFX in _get_effects(control, event): effect.stop()
-
-
-## Outlined while it exists, while focused or while pressed (not disabled), by its groups or its CFXOutline
+## Outlined while it exists, while focused or while pressed (not disabled), by its groups. Also with a CFXOutline applied
 func refresh_outline(control : Control) -> void:
 	var outlined : bool = control.is_in_group(EXIST_OUTLINE) \
 		or (control == _focused and control.is_in_group(FOCUS_OUTLINE)) \
 		or (control == _pressed and control.is_in_group(CLICK_OUTLINE) and not _is_disabled(control)) \
-		or control.get_children().any(func(child : Node) -> bool: return child is CFXOutline and child.is_active())
+		or _get_layers(control).any(func(effect : AbstractCFX) -> bool: return effect is CFXOutline)
 	if(outlined == (control.material == OUTLINE_MATERIAL)): return
 	if(outlined):
 		control.set_meta(&"_uiu_material", control.material)
@@ -458,19 +499,33 @@ func refresh_outline(control : Control) -> void:
 	else:
 		control.material = control.get_meta(&"_uiu_material", null)
 		control.remove_meta(&"_uiu_material")
+	# The copy of a ping in a loop keeps looking like it
+	if(control.has_meta(&"_uiu_ping_copy")): (control.get_meta(&"_uiu_ping_copy") as Control).material = control.material
 
 
 ## The variation of its groups while pressed (not disabled) or focused, else the one it had before the first switch.
 ## The groups "ui_util:<event>:variation" switch to its variation (or its class without one) with the suffix of the
 ## event, and "ui_util:<event>:variation:<name>" to that one. What the theme of the node doesn't have changes nothing.
-## The same with its CFXVariation, that can also last while they exist
+## Its CFXVariation do the same, by their priority
 func refresh_variation(control : Control) -> void:
+	var priority : int = -1
 	var wanted : StringName = &""
-	if(control == _pressed and not _is_disabled(control)): wanted = _variation_of(control, ON_CLICK)
-	if(wanted == &""): wanted = _variation_of_effects(control, AbstractCFX.Event.CLICK, VARIATION_SUFFIXES[ON_CLICK])
-	if(wanted == &"" and control == _focused): wanted = _variation_of(control, ON_FOCUS)
-	if(wanted == &""): wanted = _variation_of_effects(control, AbstractCFX.Event.FOCUS, VARIATION_SUFFIXES[ON_FOCUS])
-	if(wanted == &""): wanted = _variation_of_effects(control, AbstractCFX.Event.EXIST, "")
+	if(control == _pressed and not _is_disabled(control)):
+		wanted = _variation_of(control, ON_CLICK)
+		if(wanted != &""): priority = PRIORITY_CLICK
+	if(wanted == &"" and control == _focused):
+		wanted = _variation_of(control, ON_FOCUS)
+		if(wanted != &""): priority = PRIORITY_FOCUS
+	for effect : AbstractCFX in _get_layers(control):
+		if(not effect is CFXVariation): continue
+		# By every manager: the theme can have the variation of the suffix of one and not the one of another
+		for manager : AbstractCFXManager in effect._active_managers + [null]:
+			var manager_priority : int = manager._get_priority() if manager != null else PRIORITY_NONE
+			if(manager_priority <= priority): continue
+			var found : StringName = _variation_of_effect(effect, manager)
+			if(found == &""): continue
+			priority = manager_priority
+			wanted = found
 	var switched : bool = control.has_meta(&"_uiu_variation")
 	if(wanted != &""):
 		if(not switched): control.set_meta(&"_uiu_variation", control.theme_type_variation)
@@ -492,13 +547,11 @@ func _variation_of(control : Control, prefix : String) -> StringName:
 	return _get_suffixed_variation(control, VARIATION_SUFFIXES[prefix])
 
 
-## The one of its CFXVariation started by that event. The ones without a name need a suffix
-func _variation_of_effects(control : Control, event : AbstractCFX.Event, suffix : String) -> StringName:
-	for effect : AbstractCFX in _get_effects(control, event):
-		if(not effect is CFXVariation or not effect.is_active()): continue
-		if(effect.variation != &""): return _get_named_variation(control, effect.variation)
-		if(suffix != ""): return _get_suffixed_variation(control, suffix)
-	return &""
+## The one of the effect applied by that manager, null for none: without a name it needs its suffix
+func _variation_of_effect(effect : CFXVariation, manager : AbstractCFXManager) -> StringName:
+	if(effect.variation != &""): return _get_named_variation(effect.control, effect.variation)
+	if(manager == null or manager._get_variation_suffix() == ""): return &""
+	return _get_suffixed_variation(effect.control, manager._get_variation_suffix())
 
 
 func _get_named_variation(control : Control, named : StringName) -> StringName:
@@ -581,13 +634,13 @@ func _find_with(control : Control, prefix : String) -> Control:
 func _has_prefix(control : Control, prefix : String) -> bool:
 	for group : StringName in control.get_groups():
 		if(group.begins_with(prefix)): return true
-	return not _get_effects(control, CFX_EVENTS[prefix]).is_empty()
+	return not _get_managers(control, prefix).is_empty()
 
 
 func _copy_behind(control : Control) -> Control:
 	var copy : Control = control.duplicate(Node.DUPLICATE_SCRIPTS)
 	# Its effects would start in the copy too, and a ping would copy itself forever
-	for effect : Node in copy.find_children("*", "AbstractCFX", true, false): effect.free()
+	for effect : Node in copy.find_children("*", "AbstractCFXNode", true, false): effect.free()
 	# The look it has now: duplicating re-runs the setters of its script, which could give the copy a variation of its
 	# own instead of the one switched by its groups
 	copy.theme_type_variation = control.theme_type_variation
@@ -609,8 +662,7 @@ func _copy_behind(control : Control) -> Control:
 func _all(group : StringName, animation : Callable, effect_type : GDScript) -> void:
 	for control : Control in get_tree().get_nodes_in_group(group):
 		animation.call(control)
-	for effect : AbstractCFX in get_tree().get_nodes_in_group(CFX_ALL):
-		if(is_instance_of(effect, effect_type)): effect.start()
+	for effect : AbstractCFX in _get_effects_of_all(effect_type): effect.apply()
 
 
 func _scale_to(control : Control, value : float) -> Tween:

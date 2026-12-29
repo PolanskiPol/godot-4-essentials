@@ -1,18 +1,14 @@
 @tool
-## Fades the control in, with UIUtils.fade_in_all() by default
+## Fades the control in. Without a manager, every time it is shown
 class_name CFXFadeIn
 extends AbstractCFX
 
 
-func _init() -> void:
-	event = Event.ALL
-
-
-func _get_events() -> Array[Event]:
-	return ONE_SHOT_EVENTS + [Event.ALL]
-
-
-func _start() -> void:
-	# It is already visible: without this there would be nothing to fade
-	if(event == Event.EXIST): control.modulate.a = 0.0
+func apply() -> void:
+	# Already visible: without this there would be nothing to fade
+	if(not is_managed()): control.modulate.a = 0.0
 	ui_utils.fade_in(control)
+
+
+func unapply() -> void:
+	pass

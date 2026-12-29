@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://2oi371nrj66s"]
 
-[ext_resource type="Script" path="res://essentials/pause_menu/pause_menu.gd" id="1_pullk"]
-[ext_resource type="PackedScene" path="res://essentials/config/config_menu.tscn" id="2_18oeq"]
+[ext_resource type="Script" uid="uid://y837efwytj5i" path="res://essentials/pause_menu/pause_menu.gd" id="1_pullk"]
+[ext_resource type="PackedScene" uid="uid://bcgrgc6kuvtl2" path="res://essentials/config/config_menu.tscn" id="2_18oeq"]
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=1908386141]
 layer = 100

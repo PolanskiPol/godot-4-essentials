@@ -4,20 +4,18 @@ class_name CFXOutline
 extends AbstractCFX
 
 
-func _init() -> void:
-	event = Event.FOCUS
-
-
-func _get_events() -> Array[Event]:
-	return HELD_EVENTS
-
-
-func _start() -> void:
+func apply() -> void:
+	ui_utils.add_layer(self)
 	ui_utils.refresh_outline(control)
 
 
-func _stop() -> void:
+func unapply() -> void:
+	ui_utils.remove_layer(self)
 	ui_utils.refresh_outline(control)
+
+
+func _lasts() -> bool:
+	return true
 
 
 func _changes_look() -> bool:
