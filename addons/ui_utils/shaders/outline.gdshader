@@ -2,10 +2,13 @@ shader_type canvas_item;
 render_mode unshaded;
 
 // Thickness and offset are in pixels of the node, whatever the size of the texture or how it is stretched
-uniform float thickness : hint_range(0.0, 100.0);
-uniform int ring_count : hint_range(1,128) = 16;
+uniform float thickness : hint_range(0.0, 100.0) = 6.0;
+uniform int ring_count : hint_range(1,128) = 32;
+// Rings sampled from the shape to the thickness. With 1 the parts smaller than the thickness (drops...) are outlined
+// with an empty ring, more rings fill it. Not used by square_border
+uniform int ring_layers : hint_range(1, 8) = 1;
 uniform float ring_offset : hint_range(0.0, 1.0, 0.01);
-uniform vec4 outline_color : source_color;
+uniform vec4 outline_color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
 uniform bool border_clipping_fix = true;
 uniform float aspect_ratio : hint_range(0.1, 10.0, 0.01) = 1.0;
 uniform bool square_border = false;
@@ -72,10 +75,14 @@ void fragment(){
 	}else{
 		for(int i=0;i<ring_count;++i){
 			float r = float(i) * 3.14159 / float(ring_count) * 2.0 + ring_offset;
-			if (max_or_add){
-				alpha = alpha+tex(TEXTURE, uv + o +  vec2(size.x * sin(r) * aspect_ratio, size.y * cos(r))).a * outline_color.a;
-			}else{
-				alpha = max(alpha,tex(TEXTURE, uv + o +  vec2(size.x * sin(r) * aspect_ratio, size.y * cos(r))).a * outline_color.a);
+			vec2 ring = vec2(size.x * sin(r) * aspect_ratio, size.y * cos(r));
+			for(int layer=1;layer<=ring_layers;++layer){
+				float ring_alpha = tex(TEXTURE, uv + o + ring * float(layer) / float(ring_layers)).a * outline_color.a;
+				if (max_or_add){
+					alpha = alpha + ring_alpha;
+				}else{
+					alpha = max(alpha, ring_alpha);
+				}
 			}
 		}
 	}

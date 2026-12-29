@@ -38,6 +38,7 @@ const EXIST_LOOPS : Dictionary[StringName, StringName] = {
 	&"loop_ping": &"stop_loop_ping",
 	&"loop_pulse": &"stop_loop_pulse",
 }
+const ShaderMerger : GDScript = preload("cfx/shader_merger.gd")
 const ConfigScript : GDScript = preload("ui_utils_config.gd")
 ## Values of the effects and sounds of the game, a UIUtilsConfig. The plugin creates it if it doesn't exist
 const CONFIG_PATH : String = "res://ui_utils/config/ui_utils_config.tres"
@@ -117,7 +118,7 @@ func _on_node_added(node : Node) -> void:
 	if(node is BaseButton and not (node as BaseButton).pressed.is_connected(_on_accepted)):
 		(node as BaseButton).pressed.connect(_on_accepted.bind(node))
 	# Already outlined the first time it is drawn, the rest is up to _refresh_exist()
-	if(node.is_in_group(EXIST_OUTLINE)): refresh_outline(node)
+	if(node.is_in_group(EXIST_OUTLINE)): refresh_material(node)
 	if(node.is_in_group(AUTOFOCUS)):
 		_connect_autofocus(node)
 		autofocus(node)
@@ -138,7 +139,7 @@ func _animate_exist(control, animation : String) -> void:
 ## Turns the effects of the groups "ui_util:exist:" on and off. Nothing tells when a node is added to a group or removed
 ## from it, so it's checked every frame
 func _refresh_exist() -> void:
-	_refresh_exist_group(EXIST_OUTLINE, refresh_outline, refresh_outline)
+	_refresh_exist_group(EXIST_OUTLINE, refresh_material, refresh_material)
 	_refresh_exist_group(AUTOFOCUS, _connect_autofocus, _disconnect_autofocus)
 	for animation : StringName in EXIST_LOOPS:
 		_refresh_exist_group(EXIST_ANIMATE + animation, Callable(self, animation), Callable(self, EXIST_LOOPS[animation]))
@@ -411,7 +412,7 @@ func _apply_focus(control : Control, focused : bool) -> void:
 	# From one node to another only the new one sounds
 	if(not _silent_focus and (focused or _focused == null)): _play_sfx_of(control, ON_FOCUS, "focus" if focused else "unfocus")
 	# Before the effects: the copies of the pings draw the outline and the variation too
-	refresh_outline(control)
+	refresh_material(control)
 	refresh_variation(control)
 	for group : StringName in control.get_groups():
 		if(not group.begins_with(ON_FOCUS)): continue
@@ -436,12 +437,12 @@ func _press(control : Control) -> void:
 	var previous : Control = _pressed
 	_pressed = control
 	if(is_instance_valid(previous) and previous != control):
-		refresh_outline(previous)
+		refresh_material(previous)
 		refresh_variation(previous)
 		_notify_managers(previous, ON_CLICK, false)
 	var disabled : bool = _is_disabled(control)
 	if(not disabled): _play_sfx_of(control, ON_CLICK, "click")
-	refresh_outline(control)
+	refresh_material(control)
 	refresh_variation(control)
 	for group : StringName in control.get_groups():
 		if(not group.begins_with(ON_CLICK)): continue
@@ -459,7 +460,7 @@ func _release() -> void:
 	var control : Control = _pressed
 	_pressed = null
 	if(not is_instance_valid(control)): return
-	refresh_outline(control)
+	refresh_material(control)
 	refresh_variation(control)
 	if(control.is_in_group(CLICK_CONTRACT)): refresh_scale(control)
 	_notify_managers(control, ON_CLICK, false)
@@ -486,21 +487,79 @@ func _get_effects_of_all(effect_type : GDScript) -> Array[AbstractCFX]:
 	return effects
 
 
-## Outlined while it exists, while focused or while pressed (not disabled), by its groups. Also with a CFXOutline applied
-func refresh_outline(control : Control) -> void:
+## Its material with the ones of its effects. Outlined while it exists, while focused or while pressed (not disabled), by
+## its groups. Also with a CFXOutline applied. With CFXShader, they are joined with its material and the outline
+func refresh_material(control : Control) -> void:
 	var outlined : bool = control.is_in_group(EXIST_OUTLINE) \
 		or (control == _focused and control.is_in_group(FOCUS_OUTLINE)) \
 		or (control == _pressed and control.is_in_group(CLICK_OUTLINE) and not _is_disabled(control)) \
 		or _get_layers(control).any(func(effect : AbstractCFX) -> bool: return effect is CFXOutline)
-	if(outlined == (control.material == OUTLINE_MATERIAL)): return
-	if(outlined):
-		control.set_meta(&"_uiu_material", control.material)
-		control.material = OUTLINE_MATERIAL
+	var effects : Array[CFXShader] = _get_shader_effects(control)
+	var joined : Material = _get_meta_or_null(control, &"_uiu_joined_material")
+	var switched : bool = control.material != null and (control.material == OUTLINE_MATERIAL or control.material == joined)
+	# The same as now: the material isn't made again
+	var key : Array = [outlined]
+	for effect : CFXShader in effects: key.append_array([effect.get_instance_id(), effect.shader.get_instance_id()])
+	if(switched == (outlined or not effects.is_empty()) and (not switched or control.get_meta(&"_uiu_material_key", []) == key)): return
+	var own : Material = _get_meta_or_null(control, &"_uiu_material") if switched else control.material
+	for meta : StringName in [&"_uiu_material", &"_uiu_joined_material", &"_uiu_material_key"]:
+		if(control.has_meta(meta)): control.remove_meta(meta)
+	if(outlined or not effects.is_empty()):
+		control.set_meta(&"_uiu_material", own)
+		control.set_meta(&"_uiu_material_key", key)
+	if(effects.is_empty()): control.material = OUTLINE_MATERIAL if outlined else own
 	else:
-		control.material = control.get_meta(&"_uiu_material", null)
-		control.remove_meta(&"_uiu_material")
+		control.material = _join_materials(control, own as ShaderMaterial, effects, outlined)
+		control.set_meta(&"_uiu_joined_material", control.material)
 	# The copy of a ping in a loop keeps looking like it
 	if(control.has_meta(&"_uiu_ping_copy")): (control.get_meta(&"_uiu_ping_copy") as Control).material = control.material
+
+
+## get_meta() with null as the default prints an error when there is none
+func _get_meta_or_null(control : Control, meta : StringName) -> Variant:
+	return control.get_meta(meta) if control.has_meta(meta) else null
+
+
+## The CFXShader applied in the order they are drawn, the last one over the rest
+func _get_shader_effects(control : Control) -> Array[CFXShader]:
+	var effects : Array[CFXShader] = []
+	for effect : AbstractCFX in _get_layers(control):
+		if(effect is CFXShader and effect.shader != null and effect.shader.get_mode() == Shader.MODE_CANVAS_ITEM): effects.append(effect)
+	effects.sort_custom(func(a : CFXShader, b : CFXShader) -> bool:
+		if(a.get_priority() != b.get_priority()): return a.get_priority() < b.get_priority()
+		return a.get_index() < b.get_index())
+	return effects
+
+
+## A new material with the shaders of all of them. The ones that can't be joined are left out, with a warning
+func _join_materials(control : Control, own : ShaderMaterial, effects : Array[CFXShader], outlined : bool) -> ShaderMaterial:
+	# ShaderMaterial or CFXShader, both have shader and get_shader_parameter()
+	var sources : Array[Object] = []
+	if(own != null and own.shader != null): sources.append(own)
+	sources.append_array(effects)
+	if(outlined): sources.append(OUTLINE_MATERIAL)
+	if(sources.size() > 1): sources = sources.filter(_can_join.bind(control))
+	var material : ShaderMaterial = ShaderMaterial.new()
+	var shaders : Array[Shader] = []
+	for source : Object in sources: shaders.append(source.shader)
+	if(shaders.size() == 1): material.shader = shaders[0]
+	elif(not shaders.is_empty()): material.shader = ShaderMerger.merge(shaders)
+	for index : int in sources.size():
+		var prefix : String = ShaderMerger.get_prefix(index) if sources.size() > 1 else ""
+		for uniform : String in ShaderMerger.get_uniforms(shaders[index]):
+			var value : Variant = sources[index]._parameters.get(StringName(uniform)) if sources[index] is CFXShader \
+				else sources[index].get_shader_parameter(uniform)
+			if(value != null): material.set_shader_parameter(prefix + uniform, value)
+		if(sources[index] is CFXShader): sources[index].set_material(material, prefix)
+	return material
+
+
+func _can_join(source : Object, control : Control) -> bool:
+	var problem : String = ShaderMerger.get_problem(source.shader)
+	if(problem == ""): return true
+	if(source is CFXShader): source.set_material(null, "")
+	push_warning("UI Utils: a shader of %s can't be applied with the rest, %s (%s)" % [control.get_path(), problem, source.shader.resource_path])
+	return false
 
 
 ## The variation of its groups while pressed (not disabled) or focused, else the one it had before the first switch.

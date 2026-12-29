@@ -6,12 +6,12 @@ extends AbstractCFX
 
 func apply() -> void:
 	ui_utils.add_layer(self)
-	ui_utils.refresh_outline(control)
+	ui_utils.refresh_material(control)
 
 
 func unapply() -> void:
 	ui_utils.remove_layer(self)
-	ui_utils.refresh_outline(control)
+	ui_utils.refresh_material(control)
 
 
 func _lasts() -> bool:

@@ -198,13 +198,41 @@ UI Utils is an addon (addons/ui_utils), it needs nothing else of this repository
 
 ##### Effects as nodes
 The same effects are also nodes, children of any Control. They need the UIUtils autoload too, and can be mixed with the groups. The effects (CFX{Effect}) are what happens and the managers (CFXM{State}) when: add both to the Control and put the effects in the 'manageables' of the manager.
-- Effects that last: CFXExpand, CFXContract, CFXOutline, CFXVariation, CFXLoopPulse, CFXLoopPing, CFXLoopSpin
+- Effects that last: CFXExpand, CFXContract, CFXOutline, CFXShader, CFXVariation, CFXLoopPulse, CFXLoopPing, CFXLoopSpin
 - Effects that end by themselves: CFXShake, CFXPing, CFXSpin, CFXFadeIn, CFXFadeOut, CFXPlaySFX, CFXAutofocus
 - Managers of a state, that apply their manageables and take them off: CFXMFocus, CFXMPress
 - Managers of a moment, that only apply them: CFXMAccept, CFXMCancel, CFXMFocusLost, CFXMAll (UIUtils.shake_all(), fade_in_all() and fade_out_all())
 - CFXMManual, only from code: activate(), deactivate() and trigger()
 
 An effect without a manager is applied while its Control is visible. The manageables can be of other Controls, and an effect can have several managers: it is applied while any of them is active. If several effects change the same (the size, the variation...) the one of the manager with the highest priority is seen: pressed, then focused, then the rest.
+
+##### Shaders
+CFXShader applies a canvas_item shader to its Control, with its parameters in the inspector (or CFXShader.set_shader_parameter()). Several ones accumulate: each one gets the result of the previous one as COLOR and as TEXTURE. The order is the material of the Control, the CFXShader by the priority of their managers and then by their order in the tree, and the outline.
+
+A CanvasItem only has one material, so two or more are joined in a generated shader:
+- The shaders with light(), with the built-ins of the lights (NORMAL...) or with a return in vertex() only work alone: with others they are left out, with a warning
+- Every combination is a new shader, compiled the first time it is seen. A shader that samples many times (blur, outline) repeats everything before it for every sample: put it first if you can
+- The material of the Control is a different one meanwhile: change the parameters in the CFXShader, not in Control.material
+- Like any material, it is applied to everything the Control draws by itself (the background and the text of a Button), not to its children
+
+The ones in 'res://addons/ui_utils/shaders' are made for this, all of them with their parameters documented in the inspector. They can be joined with each other, keep the shape of the node and measure in its pixels:
+- outline: the one of the outline effects
+- glass: relief lit from one side, gloss and white reflections that cross it
+- comic_dots: halftone dots, with shapes, gradient of sizes, scroll and pulse
+- lava_lamp: bubbles that rise, sink and melt together
+- morphin_bubbles: the background of the Morphin' Games webs, with the bubble that follows the mouse. 24 samples per pixel: for big backgrounds lower blur_samples
+- lines: straight, wavy, zigzag or dashed stripes
+- old_paper: torn and worn sides (each one can be turned off), with cuts, fibers, dark borders, stains and grain. It keeps the color of the node
+- gradient: up to four colors, linear, radial or conic, still or moving
+- shine: a flash that crosses the node every few seconds
+- border_light: lights that run along the border
+- frosted_glass: blurs what is behind the node
+- dissolve, radial_progress: animate their 'progress', to make it disappear or for cooldowns
+- wave: moves the texture, or what the shaders before it paint
+- color_adjust: saturation, brightness, contrast, hue and tint. Gray by default, for disabled elements
+
+In a Control with a background and text (Button) they only paint the background, unless paint_text is on. In labels it is on by default. The outline and color_adjust always change everything.
+CFXShader sets the uniforms node_size (vec2, the pixels of the Control), node_pointer (vec2, the mouse in it, smoothed) and only_textures (bool) of any shader that has them. In a ShaderMaterial without CFXShader set them yourself: without node_size it is measured, and the text is painted too. To make one like these, start with '#include "res://addons/ui_utils/shaders/ui_common.gdshaderinc"' as they do.
 
 To create an effect extend AbstractCFX with apply() and unapply(), empty if it ends by itself (else _lasts() has to return true). To create a manager extend AbstractCFXManager and call activate() and deactivate(), or trigger(), from what you connect in _connect_control(). In both 'control' is the parent, and 'parent_type' and 'parent_class' what it is. The scripts have to be @tool to show their warnings in the editor.
 
